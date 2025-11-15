@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Teachers</h2>
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-4"><input name="name" class="form-control" placeholder="Name" required></div>
+  <div class="col-md-4"><input name="email" class="form-control" placeholder="Email" required></div>
+  <div class="col-md-4"><input name="password" class="form-control" placeholder="Password (optional)"></div>
+  <div class="col-12"><button class="btn btn-success">Add Teacher</button></div>
+  <p class="text-muted">Default password used if left empty.</p>
+</form>
+
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for t in teachers %}
+    <tr>
+      <td>{{ t.id }}</td>
+      <td>{{ t.name }}</td>
+      <td>{{ t.email }}</td>
+      <td>
+        <a class="btn btn-sm btn-danger" href="{{ url_for('admin.delete_teacher', teacher_id=t.id) }}" onclick="return confirm('Delete teacher?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  </table>
+{% endblock %}

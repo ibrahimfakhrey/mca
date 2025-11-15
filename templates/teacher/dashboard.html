@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Teacher Dashboard</h2>
+<table class="table table-striped">
+  <thead><tr><th>Course</th><th>Subject</th><th>Dates</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for c in courses %}
+      <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.subject }}</td>
+        <td>{{ c.start_date }} to {{ c.end_date }}</td>
+        <td>
+          <a class="btn btn-sm btn-info" href="{{ url_for('teacher.course_sessions', course_id=c.id) }}">Sessions / Attendance</a>
+          <a class="btn btn-sm btn-secondary" href="{{ url_for('teacher.course_students', course_id=c.id) }}">Students</a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

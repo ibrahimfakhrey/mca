@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Students in {{ course.name }}</h2>
+<table class="table table-striped">
+  <thead><tr><th>Student</th><th>Present</th><th>Total Sessions</th></tr></thead>
+  <tbody>
+    {% for s in students %}
+      <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ attendance_summary[s.id].present }}</td>
+        <td>{{ attendance_summary[s.id].total }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

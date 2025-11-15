@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Reports</h2>
+<table class="table table-striped">
+  <thead><tr><th>Course</th><th>Sessions</th><th>Students</th><th>Paid</th></tr></thead>
+  <tbody>
+    {% for row in report_data %}
+      <tr>
+        <td>{{ row.course.name }}</td>
+        <td>{{ row.sessions_count }}</td>
+        <td>{{ row.students_count }}</td>
+        <td>{{ row.paid_count }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

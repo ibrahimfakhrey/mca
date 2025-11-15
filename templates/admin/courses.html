@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Courses</h2>
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-3"><input name="name" class="form-control" placeholder="Course Name" required></div>
+  <div class="col-md-3"><input name="subject" class="form-control" placeholder="Subject" required></div>
+  <div class="col-md-3"><input name="start_date" type="date" class="form-control" placeholder="Start Date"></div>
+  <div class="col-md-3"><input name="end_date" type="date" class="form-control" placeholder="End Date"></div>
+  <div class="col-12"><textarea name="description" class="form-control" placeholder="Description"></textarea></div>
+  <div class="col-12">
+    <select name="teacher_id" class="form-select">
+      <option value="">— Assign Teacher —</option>
+      {% for t in teachers %}<option value="{{ t.id }}">{{ t.name }} ({{ t.email }})</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-12"><button class="btn btn-success">Add Course</button></div>
+</form>
+
+<table class="table table-striped">
+  <thead><tr><th>ID</th><th>Name</th><th>Subject</th><th>Teacher</th><th>Dates</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for c in courses %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.name }}</td>
+      <td>{{ c.subject }}</td>
+      <td>{% if c.teacher %}{{ c.teacher.name }}{% else %}<span class="text-muted">Unassigned</span>{% endif %}</td>
+      <td>{{ c.start_date }} to {{ c.end_date }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('admin.assign_students', course_id=c.id) }}">Assign Students</a>
+        <a class="btn btn-sm btn-info" href="{{ url_for('admin.sessions', course_id=c.id) }}">Sessions</a>
+        <a class="btn btn-sm btn-warning" href="{{ url_for('admin.attendance', course_id=c.id) }}">Attendance</a>
+        <a class="btn btn-sm btn-success" href="{{ url_for('admin.payments', course_id=c.id) }}">Payments</a>
+        <a class="btn btn-sm btn-danger" href="{{ url_for('admin.delete_course', course_id=c.id) }}" onclick="return confirm('Delete course?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Payments for {{ course.name }}</h2>
+<form method="post">
+  <table class="table table-striped">
+    <thead><tr><th>Student</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for e in enrollments %}
+        <tr>
+          <td>{{ e.student.name }}</td>
+          <td>
+            <select name="payment_{{ e.id }}" class="form-select">
+              <option value="unpaid" {% if e.payment_status=='unpaid' %}selected{% endif %}>Unpaid</option>
+              <option value="partial" {% if e.payment_status=='partial' %}selected{% endif %}>Partial</option>
+              <option value="paid" {% if e.payment_status=='paid' %}selected{% endif %}>Paid</option>
+            </select>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <button class="btn btn-success">Update Payments</button>
+  <a class="btn btn-secondary" href="{{ url_for('admin.courses') }}">Back</a>
+{% endblock %}

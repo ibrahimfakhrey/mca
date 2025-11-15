@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Sessions for {{ course.name }}</h2>
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-4"><input type="date" name="date" class="form-control" required></div>
+  <div class="col-md-8"><input name="notes" class="form-control" placeholder="Notes"></div>
+  <div class="col-12"><button class="btn btn-success">Add Session</button></div>
+</form>
+
+<table class="table table-striped">
+  <thead><tr><th>Date</th><th>Notes</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for s in sessions %}
+    <tr>
+      <td>{{ s.date }}</td>
+      <td>{{ s.notes }}</td>
+      <td>
+        <a class="btn btn-sm btn-warning" href="{{ url_for('admin.attendance', course_id=course.id) }}?session_id={{ s.id }}">Take Attendance</a>
+        <a class="btn btn-sm btn-danger" href="{{ url_for('admin.delete_session', course_id=course.id, session_id=s.id) }}" onclick="return confirm('Delete session?')">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

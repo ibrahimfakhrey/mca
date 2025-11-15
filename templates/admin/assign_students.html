@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Assign Students to {{ course.name }}</h2>
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-6">
+    <select name="student_id" class="form-select" required>
+      {% for s in students %}
+        <option value="{{ s.id }}">{{ s.name }} ({{ s.email }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-6"><button class="btn btn-primary">Assign</button></div>
+</form>
+
+<h4>Enrolled Students</h4>
+<table class="table table-striped">
+  <thead><tr><th>Student</th><th>Payment</th></tr></thead>
+  <tbody>
+    {% for e in enrollments %}
+      <tr>
+        <td>{{ e.student.name }}</td>
+        <td>{{ e.payment_status }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
